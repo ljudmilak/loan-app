@@ -6,7 +6,9 @@ export class Banners {
 
     constructor(page: Page) {
         this.banner1 = page.getByTestId('id-image-element-button-image-1');
-        this.banner2 = page.getByTestId('id-image-element-button-image-2');
+        //this.banner2 = page.getByTestId('id-image-element-button-image-2').locator('');
+        this.banner2 = page.locator('.ImageContainer').filter({ has: page.getByTestId('id-image-element-button-image-2') })
+
     }
 
     async expectVisible() {
