@@ -22,10 +22,27 @@ export class LoanCalculatorForm {
         await expect(this.monthlyPayment).toBeVisible();
     }
 
-    async fill(amount: string, period: string) {
+    async setAmount(amount: string): Promise<void> {
         await this.amountInput.fill(amount);
+    }
+
+    async setPeriod(period: string): Promise<void> {
         await this.periodSelect.selectOption(period);
     }
+
+
+    async checkPeriod(period: string): Promise<void> {
+        expect(await this.periodSelect.inputValue()).toBe(period);
+    }
+
+    async checkMonthlyPayment(amount: string): Promise<void> {
+        expect((await this.monthlyPayment.innerText()).split(' ')[0]).toBe(amount);
+    }
+
+    async expectMonthlyPaymentIsNotCalculated() {
+        await expect(this.monthlyPayment).toContainText('undefined');
+    }
+
 
     async submit() {
         await expect(this.applyButton).toBeEnabled();
@@ -39,5 +56,4 @@ export class LoanCalculatorForm {
     async errorHidden() {
         await expect(this.errorMessage).toBeHidden();
     }
-
 }
